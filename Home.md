@@ -1,3 +1,3 @@
 # MCC board
 
-[[Ultrascale installation|MCC-installation]]
+[[Ultrascale installation|Ultrascale installation]]
