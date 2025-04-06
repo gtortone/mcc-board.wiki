@@ -48,6 +48,18 @@ xsdb scripts/prog-zynqmp.tcl
 net list
 ```
 
+* test DHCP IP configuration
+
+```
+dhcp
+````
+
+* program QSPI flash with BOOT.BIN using TFTP server
+
+```
+run flash_bootbin
+```
+
 * start network boot
 
 ```
