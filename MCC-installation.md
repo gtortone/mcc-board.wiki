@@ -109,3 +109,11 @@ umount /target
 ```
 reboot
 ```
+
+# Linux Debian initial setup
+
+* login as root (pw: `pippo123`)
+
+* edit `/etc/network/interfaces.d/br0` and set a static or DHCP IP address for network bridge `br0`
+
+* restart network or reboot
