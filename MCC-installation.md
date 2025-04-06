@@ -85,15 +85,13 @@ mkdir /target ; mount /dev/mmcblk0p1 /target
 
 * send Debian rootfs from your PC on MCC
 
--- on MCC
-
 ```
+(on MCC)
 cd /target ; nc -l -p 1234 | tar xfp - --warning=no-timestamp
 ```
 
--- on PC
-
 ```
+(on PC)
 dd bs=16M if=zynq-mpmt-debian11.tar | nc <mcc_ip_address> 1234
 ```
 
@@ -114,6 +112,6 @@ reboot
 
 * login as root (pw: `pippo123`)
 
-* edit `/etc/network/interfaces.d/br0` and set a static or DHCP IP address for network bridge `br0`
+* edit `/etc/network/interfaces.d/br0` and set a static or dynamic IP address for network bridge `br0`
 
 * restart network or reboot
