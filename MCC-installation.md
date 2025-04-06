@@ -66,4 +66,46 @@ run flash_bootbin
 run bootnet
 ```
 
-# 
+# Install Debian Linux on SOM eMMC
+
+* login as root (no password)
+
+* create eMMC partitions
+
+```
+umount /dev/mmcblk0p1
+
+sfdisk --delete /dev/mmcblk0
+echo ",,83,*" | sfdisk /dev/mmcblk0
+umount /dev/mmcblk0p1
+
+mkfs.ext4 -F /dev/mmcblk0p1
+mkdir /target ; mount /dev/mmcblk0p1 /target
+```
+
+* send Debian rootfs from your PC on MCC
+
+-- on MCC
+
+```
+cd /target ; nc -l -p 1234 | tar xfp - --warning=no-timestamp
+```
+
+-- on PC
+
+```
+dd bs=16M if=zynq-mpmt-debian11.tar | nc <mcc_ip_address> 1234
+```
+
+* when `dd` process outputs transfer statistics interrupt execution with CTRL+C
+
+* umount filesystems
+```
+cd /
+umount /target
+```
+
+* reboot
+```
+reboot
+```
