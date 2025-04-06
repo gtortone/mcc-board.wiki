@@ -33,7 +33,7 @@ system.dtb
 
 * connect JTAG programmer, UART console with USB cable and SFP on same lan of DHCP/TFTP server
 
-* open UART console and poweron MCC board
+* open UART console and power on MCC board
 
 * launch XSDB with `prog-zynqmp.tcl` script
 
