@@ -10,6 +10,7 @@
 * copy these files from 'release' section in a directory of your PC
 
 ```
+bl31.bin
 pmufw.elf
 zynqmp_fsbl.elf
 system.bit
