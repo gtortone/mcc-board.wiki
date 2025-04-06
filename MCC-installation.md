@@ -117,3 +117,39 @@ reboot
 * edit `/etc/network/interfaces.d/br0` and set a static or dynamic IP address for network bridge `br0`
 
 * restart network or reboot
+
+# Appendix
+
+## Boot server setup
+
+A boot server is required in order to make available DHCP/TFTP to MCC board:
+
+These server can be deployed on external PC/server using **dnsmasq** (https://thekelleys.org.uk/dnsmasq/doc.html).
+
+Dnsmasq example configuration file (DHCP and TFTP server):
+```
+# only operate on eth1
+interface=eth1
+
+# no DNS server
+port=0
+
+# set default gateway
+dhcp-option=3,10.1.1.254
+
+# set default DNS server
+dhcp-option=6,10.1.1.254
+
+# activate DHCP server with IP range
+dhcp-range=10.1.1.31,10.1.1.35,255.255.0.0,6h
+
+# ignore unknown clients
+dhcp-ignore=tag:!known
+
+# set static leases
+dhcp-host=net:mcc,80:34:28:28:52:BA,mcc,10.1.1.35,infinite
+
+# enable TFTP server
+enable-tftp
+tftp-root=/srv/tftp
+```
