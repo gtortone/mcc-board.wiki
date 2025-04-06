@@ -14,6 +14,7 @@ pmufw.elf
 zynqmp_fsbl.elf
 system.bit
 u-boot-dtb.elf
+zynqmp-mcc-debian12.tar 
 ```
 
 * copy these files from 'release' section on TFTP server base directory in `mcc` subdirectory
@@ -92,7 +93,7 @@ cd /target ; nc -l -p 1234 | tar xfp - --warning=no-timestamp
 
 ```
 (on PC)
-dd bs=16M if=zynq-mpmt-debian11.tar | nc <mcc_ip_address> 1234
+dd bs=16M if=zynqmp-mcc-debian12.tar | nc <mcc_ip_address> 1234
 ```
 
 * when `dd` process outputs transfer statistics interrupt execution with CTRL+C
