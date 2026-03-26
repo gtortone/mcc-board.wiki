@@ -85,19 +85,19 @@ mkfs.ext4 -F /dev/mmcblk0p1
 mkdir /target ; mount /dev/mmcblk0p1 /target
 ```
 
-* send Debian rootfs from your PC on MCC
+* download Debian rootfs on MCC from deployment server or Git release
 
 ```
-(on MCC)
-cd /target ; nc -l -p 1234 | tar xfp - --warning=no-timestamp
+cd /target
+wget http://<IP_ADDRESS>/zynqmp-mcc-debian12.tar.gz
 ```
 
+* unpack Debian rootfs
 ```
-(on PC)
-dd bs=16M if=zynqmp-mcc-debian12.tar | nc <mcc_ip_address> 1234
+cd /target
+tar xzfp zynqmp-mcc-debian12.tar.gz --warning=no-timestamp
+rm zynqmp-mccv1-debian12.tar.gz
 ```
-
-* when `dd` process outputs transfer statistics interrupt execution with CTRL+C
 
 * umount filesystems
 ```
