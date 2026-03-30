@@ -62,6 +62,12 @@ dhcp
 run flash_bootbin
 ```
 
+* run reset command in U-Boot to load new BOOT.BIN from QSPI
+
+```
+reset
+```
+
 * start network boot
 
 ```
