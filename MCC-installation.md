@@ -96,7 +96,7 @@ mkdir /target ; mount /dev/mmcblk0p1 /target
 
 ```
 cd /tmp
-wget http://<IP_ADDRESS>/zynqmp-mcc-debian12.tar.gz
+wget --limit-rate=20M http://<IP_ADDRESS>/zynqmp-mcc-debian12.tar.gz
 ```
 
 * unpack Debian rootfs
