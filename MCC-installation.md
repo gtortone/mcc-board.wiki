@@ -95,15 +95,14 @@ mkdir /target ; mount /dev/mmcblk0p1 /target
 * download Debian rootfs on MCC from deployment server or Git release
 
 ```
-cd /target
+cd /tmp
 wget http://<IP_ADDRESS>/zynqmp-mcc-debian12.tar.gz
 ```
 
 * unpack Debian rootfs
 ```
-cd /target
-tar xzfp zynqmp-mcc-debian12.tar.gz --warning=no-timestamp
-rm zynqmp-mccv1-debian12.tar.gz
+cd /tmp
+tar xzfp zynqmp-mcc-debian12.tar.gz --warning=no-timestamp -C /target
 ```
 
 * umount filesystems
