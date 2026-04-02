@@ -88,6 +88,7 @@ echo ",,83,*" | sfdisk /dev/mmcblk0
 umount /dev/mmcblk0p1
 
 mkfs.ext4 -F /dev/mmcblk0p1
+sync
 mkdir /target ; mount /dev/mmcblk0p1 /target
 ```
 
