@@ -92,6 +92,12 @@ sync
 mkdir /target ; mount /dev/mmcblk0p1 /target
 ```
 
+* unload Linux kernel drivers that can cause issues with network download
+
+```
+rmmod cfg80211 openvswitch nsh
+```
+
 * download Debian rootfs on MCC from deployment server or Git release
 
 ```
