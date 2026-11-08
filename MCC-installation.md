@@ -103,6 +103,8 @@ wget http://<IP_ADDRESS>/zynqmp-mcc-debian12.tar.gz
 ```
 cd /tmp
 tar xzfp zynqmp-mcc-debian12.tar.gz --warning=no-timestamp -C /target
+sed -i -E 's|^UUID=[^[:space:]]+[[:space:]]+/[[:space:]].*|/dev/root  /  auto  defaults  0  0|' /target/etc/fstab
+
 ```
 
 * umount filesystems
